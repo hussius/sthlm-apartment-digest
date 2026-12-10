@@ -65,6 +65,13 @@ test("classifyViewing distinguishes viewable vs not-shown", () => {
   assert.equal(classifyViewing(readFx("detail-202612406.txt")), "not-shown");
 });
 
+test("classifyViewing accepts the 'inbjudan till visning' wording", () => {
+  const text =
+    "Om du blir aktuell för den här bostaden får du antingen en inbjudan till visning " +
+    "eller kompletterande information i form av bilder eller video.";
+  assert.equal(classifyViewing(text), "viewable");
+});
+
 test("classifyViewing returns unknown for unrelated text", () => {
   assert.equal(classifyViewing("Ingen relevant text här."), "unknown");
 });
@@ -107,12 +114,12 @@ test("normalize accepts both å/ä/ö and ASCII key spellings", () => {
 });
 
 // --- Criteria: central -------------------------------------------------------
-test("central: viewable Södermalm 89m² matches only when viewable", () => {
+test("central: Södermalm 89m² matches unless explicitly not shown", () => {
   const soder = byId(202613865);
   assert.ok(isCentralCandidate(soder), "passes list-only criteria");
   assert.ok(isCentralMatch(soder, "viewable"));
   assert.ok(!isCentralMatch(soder, "not-shown"), "excluded without viewing");
-  assert.ok(!isCentralMatch(soder, "unknown"));
+  assert.ok(isCentralMatch(soder, "unknown"), "unknown wording is let through");
 });
 
 test("central: Liljeholmen 3rok fails on polygon", () => {

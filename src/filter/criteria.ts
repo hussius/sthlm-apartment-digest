@@ -29,14 +29,14 @@ export function isCentralCandidate(listing: Listing): boolean {
   );
 }
 
-/** Stage 2: central candidate confirmed viewable (if viewing is required). */
+/** Stage 2: central candidate not explicitly marked as "will not be shown". */
 export function isCentralMatch(
   listing: Listing,
   viewing: ViewingStatus,
 ): boolean {
   if (!isCentralCandidate(listing)) return false;
   if (!c.central.requireViewing) return true;
-  return viewing === "viewable";
+  return viewing !== "not-shown";
 }
 
 /** Stage 1: a youth listing, before checking the admitted age band. */

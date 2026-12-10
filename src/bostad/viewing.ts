@@ -12,7 +12,8 @@ export type ViewingStatus = "viewable" | "not-shown" | "unknown";
 
 const NOT_SHOWN = /bostaden\s+kommer\s+inte\s+att\s+visas/i;
 // "Om du är en av dem som blir aktuell ... kommer du att bli inbjuden till visning"
-const VIEWABLE = /blir\s+aktuell[\s\S]{0,120}?inbjuden\s+till\s+visning/i;
+// "Om du blir aktuell ... får du antingen en inbjudan till visning eller ..."
+const VIEWABLE = /blir\s+aktuell[\s\S]{0,120}?inbjud(?:en|an)\s+till\s+visning/i;
 
 /**
  * Classify whether an apartment can be viewed.

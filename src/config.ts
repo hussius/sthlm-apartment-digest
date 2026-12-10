@@ -58,9 +58,9 @@ export const config = {
   criteria: {
     central: {
       maxRent: numFromEnv(process.env.CENTRAL_MAX_RENT, 15000),
-      minRooms: numFromEnv(process.env.CENTRAL_MIN_ROOMS, 3),
-      minSqm: numFromEnv(process.env.CENTRAL_MIN_SQM, 60),
-      /** Require the ad to offer a viewing ("blir aktuell / inbjuden till visning"). */
+      minRooms: numFromEnv(process.env.CENTRAL_MIN_ROOMS, 2),
+      minSqm: numFromEnv(process.env.CENTRAL_MIN_SQM, 50),
+      /** Exclude ads that state "Bostaden kommer inte att visas"; ads with unrecognised wording pass. */
       requireViewing: true,
     },
     tempBonus: {

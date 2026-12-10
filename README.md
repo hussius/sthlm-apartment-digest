@@ -8,7 +8,7 @@ it has already sent (Neon Postgres), and emails only genuinely new listings.
 ## What it looks for
 
 1. **Central ("innanför tullarna")** — inside a hand-drawn central-Stockholm
-   polygon, **≥3 rooms OR ≥60 m²**, **≤15 000 kr/mån**, and **viewable**
+   polygon, **≥2 rooms OR ≥50 m²**, **≤15 000 kr/mån**, and **not explicitly "not shown"**
    (listings that state "Bostaden kommer inte att visas" are excluded — that's
    the common case). Bundled/senior/student ads are excluded.
 2. **Ungdomsbostäder** whose age band admits **19 years** (across all of
